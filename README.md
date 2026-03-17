@@ -28,4 +28,8 @@ Notes:
 
 - `wrangler.jsonc` serves the Vite `dist` folder.
 - SPA routing is enabled so client-side routes continue to work after deployment.
-- If native Android/iOS support is needed later, Capacitor can be added separately.
+- This project uses the following mock API for product data:
+  - https://dummyjson.com/products — used as a mock backend to fetch product data for development and testing purposes.-
+- Mobile Support
+  - Ionic was added to support potential mobile development.
+  - Didnt fully configured or integrated yet, but the dependency is included to allow future expansion to mobile platforms if needed.
