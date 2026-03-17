@@ -12,6 +12,7 @@ import {
   IonSelectOption,
   IonButton,
 } from '@ionic/react';
+import { useHistory } from 'react-router-dom';
 
 import type { Product } from '../types';
 import { formatCurrency } from '../utils/cartUtils';
@@ -22,13 +23,14 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const history = useHistory();
   const sizes = product.sizes ?? [];
   const colors = product.colors ?? [];
   const [selectedSize, setSelectedSize] = useState(sizes[0] ?? '');
   const [selectedColor, setSelectedColor] = useState(colors[0] ?? '');
 
   return (
-    <IonCard className="product-card">
+    <IonCard className="product-card" button onClick={() => history.push(`/shop/${product.id}`)}>
       <div className="product-card__media">
         <IonImg
           className="product-card__image"
@@ -58,7 +60,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         </div>
 
         {sizes.length > 0 && (
-          <IonItem className="product-card__field">
+          <IonItem className="product-card__field" onClick={(event) => event.stopPropagation()}>
             <IonLabel>Size</IonLabel>
             <IonSelect value={selectedSize} onIonChange={(e) => setSelectedSize(e.detail.value)}>
               {sizes.map((size) => (
@@ -71,7 +73,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         )}
 
         {colors.length > 0 && (
-          <IonItem className="product-card__field">
+          <IonItem className="product-card__field" onClick={(event) => event.stopPropagation()}>
             <IonLabel>Color</IonLabel>
             <IonSelect value={selectedColor} onIonChange={(e) => setSelectedColor(e.detail.value)}>
               {colors.map((color) => (
@@ -86,7 +88,10 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         <IonButton
           expand="block"
           className="product-card__button"
-          onClick={() => onAddToCart(product, selectedSize, selectedColor)}
+          onClick={(event) => {
+            event.stopPropagation();
+            onAddToCart(product, selectedSize, selectedColor);
+          }}
         >
           Add to Cart
         </IonButton>

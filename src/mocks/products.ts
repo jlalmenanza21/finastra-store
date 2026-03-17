@@ -1,7 +1,40 @@
 import type { Product } from '../types';
 
+const baseProduct: Omit<
+  Product,
+  'id' | 'title' | 'price' | 'category' | 'description' | 'sizes' | 'colors'
+> = {
+  discountPercentage: 0,
+  rating: 4.2,
+  stock: 40,
+  tags: ['apparel'],
+  brand: 'Mock Brand',
+  sku: 'MOCK-001',
+  weight: 1,
+  dimensions: {
+    width: 10,
+    height: 10,
+    depth: 10,
+  },
+  warrantyInformation: '30 day warranty',
+  shippingInformation: 'Ships in 3-5 business days',
+  availabilityStatus: 'In Stock',
+  reviews: [],
+  returnPolicy: '30 day returns',
+  minimumOrderQuantity: 1,
+  meta: {
+    createdAt: '2025-04-30T09:41:02.053Z',
+    updatedAt: '2025-04-30T09:41:02.053Z',
+    barcode: '0000000000000',
+    qrCode: 'https://cdn.dummyjson.com/public/qr-code.png',
+  },
+  images: ['https://cdn.dummyjson.com/product-images/fashion/mock-product/1.webp'],
+  thumbnail: 'https://cdn.dummyjson.com/product-images/fashion/mock-product/thumbnail.webp',
+};
+
 export const mockProducts: Product[] = [
   {
+    ...baseProduct,
     id: 1,
     title: 'Classic White T-Shirt',
     price: 19.99,
@@ -11,6 +44,7 @@ export const mockProducts: Product[] = [
     colors: ['White', 'Black'],
   },
   {
+    ...baseProduct,
     id: 2,
     title: 'Blue Denim Jacket',
     price: 59.99,
@@ -20,6 +54,7 @@ export const mockProducts: Product[] = [
     colors: ['Blue', 'Stone'],
   },
   {
+    ...baseProduct,
     id: 3,
     title: 'Black Slim Jeans',
     price: 44.99,
@@ -29,6 +64,7 @@ export const mockProducts: Product[] = [
     colors: ['Black', 'Charcoal'],
   },
   {
+    ...baseProduct,
     id: 4,
     title: 'Grey Hoodie',
     price: 39.99,
@@ -38,6 +74,7 @@ export const mockProducts: Product[] = [
     colors: ['Grey', 'Olive'],
   },
   {
+    ...baseProduct,
     id: 5,
     title: 'Classic White T-Shirt',
     price: 19.99,

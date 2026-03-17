@@ -1,13 +1,5 @@
-import {
-  IonButton,
-  IonInput,
-  IonItem,
-  IonLabel,
-  IonList,
-  IonNote,
-  IonText,
-  IonThumbnail,
-} from '@ionic/react';
+import { IonButton, IonIcon, IonItem, IonLabel, IonList, IonNote, IonText } from '@ionic/react';
+import { addCircleOutline, removeCircleOutline } from 'ionicons/icons';
 import type { CartItem } from '../types';
 import { formatCurrency } from '../utils/cartUtils';
 
@@ -31,15 +23,15 @@ export function Cart({ items, subtotal, onRemove, onQuantityChange }: CartProps)
       ) : (
         <IonList inset className="cart-ion-list">
           {items.map((item) => (
-            <IonItem
+            <article
               key={`${item.id}-${item.selectedSize}-${item.selectedColor}`}
-              className="cart-ion-item"
+              className="cart-item-card"
             >
-              <IonThumbnail slot="start" className="cart-item__thumb">
+              <div className="cart-item__thumb">
                 <img src={item.thumbnail || item.image || item.images[0]} alt={item.title} />
-              </IonThumbnail>
+              </div>
 
-              <IonLabel>
+              <div className="cart-item__label">
                 <h3>{item.title}</h3>
                 <p>
                   {[
@@ -51,16 +43,25 @@ export function Cart({ items, subtotal, onRemove, onQuantityChange }: CartProps)
                     .join(' | ')}
                 </p>
                 <p>{formatCurrency(item.price)} each</p>
-              </IonLabel>
+              </div>
 
               <div className="cart-item__actions">
-                <IonInput
-                  className="cart-qty-input"
-                  type="number"
-                  min={1}
-                  value={item.quantity}
-                  onIonInput={(event) => onQuantityChange(item, Number(event.detail.value ?? 1))}
-                />
+                <div
+                  className="cart-qty-stepper"
+                  aria-label={`Quantity controls for ${item.title}`}
+                >
+                  <IonButton
+                    fill="clear"
+                    onClick={() => onQuantityChange(item, Math.max(1, item.quantity - 1))}
+                    disabled={item.quantity <= 1}
+                  >
+                    <IonIcon icon={removeCircleOutline} slot="icon-only" color="medium" />
+                  </IonButton>
+                  <strong className="cart-qty-value">{item.quantity}</strong>
+                  <IonButton fill="clear" onClick={() => onQuantityChange(item, item.quantity + 1)}>
+                    <IonIcon icon={addCircleOutline} slot="icon-only" color="primary" />
+                  </IonButton>
+                </div>
                 <IonNote>{formatCurrency(item.price * item.quantity)}</IonNote>
                 <IonButton
                   fill="outline"
@@ -71,7 +72,7 @@ export function Cart({ items, subtotal, onRemove, onQuantityChange }: CartProps)
                   Remove
                 </IonButton>
               </div>
-            </IonItem>
+            </article>
           ))}
         </IonList>
       )}

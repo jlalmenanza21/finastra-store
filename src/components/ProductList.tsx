@@ -15,15 +15,21 @@ export function ProductList({ products, onAddToCart }: ProductListProps) {
         <IonText color="medium">{products.length} products</IonText>
       </div>
 
-      <IonGrid className="product-grid-shell">
-        <IonRow>
-          {products.map((product) => (
-            <IonCol key={product.id} size="12" sizeMd="6" sizeLg="4">
-              <ProductCard product={product} onAddToCart={onAddToCart} />
-            </IonCol>
-          ))}
-        </IonRow>
-      </IonGrid>
+      {products.length === 0 ? (
+        <section className="panel">
+          <IonText color="medium">No products found.</IonText>
+        </section>
+      ) : (
+        <IonGrid className="product-grid-shell">
+          <IonRow>
+            {products.map((product) => (
+              <IonCol key={product.id} size="12" sizeMd="6" sizeLg="4">
+                <ProductCard product={product} onAddToCart={onAddToCart} />
+              </IonCol>
+            ))}
+          </IonRow>
+        </IonGrid>
+      )}
     </section>
   );
 }

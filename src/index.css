@@ -1,4 +1,14 @@
 :root {
+  --ion-color-primary: #3550b2;
+  --ion-color-primary-rgb: 53, 80, 178;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #2f469d;
+  --ion-color-primary-tint: #4a62ba;
+  --ion-color-light: #f4f7fb;
+  --ion-toolbar-background: rgba(255, 255, 255, 0.94);
+  --ion-tab-bar-background: rgba(255, 255, 255, 0.96);
+  --ion-background-color: #f4f7fb;
+  --ion-text-color: #172033;
   font-family: Inter, 'Segoe UI', sans-serif;
   color: #172033;
   background: #f4f7fb;

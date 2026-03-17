@@ -17,4 +17,5 @@ export interface AddToCartPayload {
   product: Product;
   selectedSize: string;
   selectedColor: string;
+  quantity?: number;
 }

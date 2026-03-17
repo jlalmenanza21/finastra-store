@@ -13,7 +13,7 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart: (state, action: PayloadAction<AddToCartPayload>) => {
-      const { product, selectedSize, selectedColor } = action.payload;
+      const { product, selectedSize, selectedColor, quantity = 1 } = action.payload;
       const existingItem = state.items.find(
         (item) =>
           getCartItemKey({
@@ -29,11 +29,11 @@ const cartSlice = createSlice({
       );
 
       if (existingItem) {
-        existingItem.quantity += 1;
+        existingItem.quantity += quantity;
       } else {
         state.items.push({
           ...product,
-          quantity: 1,
+          quantity,
           selectedSize,
           selectedColor,
         });

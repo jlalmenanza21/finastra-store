@@ -31,11 +31,12 @@ export function SearchSortBar({
   onCategoryChange,
 }: SearchSortBarProps) {
   return (
-    <section className="panel controls-panel" aria-label="Search and sort products">
+    <section className="controls-panel" aria-label="Search and sort products">
       <IonGrid className="controls-grid">
         <IonRow>
           <IonCol size="12">
             <IonSearchbar
+              className="controls-search"
               value={query}
               placeholder="Search name, price, or category"
               onIonInput={(event) => onQueryChange(event.detail.value ?? '')}
@@ -43,11 +44,13 @@ export function SearchSortBar({
           </IonCol>
 
           <IonCol size="12" sizeMd="6">
-            <IonItem>
-              <IonLabel>Category</IonLabel>
+            <IonItem className="controls-field" lines="none">
+              <IonLabel position="stacked">Category</IonLabel>
               <IonSelect
+                className="controls-select"
                 interface="popover"
                 value={selectedCategory}
+                placeholder="All categories"
                 onIonChange={(event) => onCategoryChange(event.detail.value)}
               >
                 <IonSelectOption value="">All categories</IonSelectOption>
@@ -61,11 +64,13 @@ export function SearchSortBar({
           </IonCol>
 
           <IonCol size="12" sizeMd="6">
-            <IonItem>
-              <IonLabel>Sort by</IonLabel>
+            <IonItem className="controls-field" lines="none">
+              <IonLabel position="stacked">Sort by</IonLabel>
               <IonSelect
+                className="controls-select"
                 interface="popover"
                 value={sortBy}
+                placeholder="Select sort"
                 onIonChange={(event) => onSortChange(event.detail.value as ProductSortOption)}
               >
                 <IonSelectOption value="name">Name</IonSelectOption>

@@ -35,3 +35,13 @@ export const getProducts = async (
 
   return res.json();
 };
+
+export const getProductById = async (productId: number): Promise<Product> => {
+  const res = await fetch(`${API_URL}/${productId}`);
+
+  if (!res.ok) {
+    throw new Error(`Failed to fetch product: ${res.status}`);
+  }
+
+  return res.json();
+};
